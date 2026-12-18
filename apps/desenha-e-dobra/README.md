@@ -48,7 +48,7 @@ OPENAI_API_KEY=sk-... node scripts/gerar-imagens.mjs       # gera o resto (pula 
 - Os roteiros (texto em português e prompt de cada passo) estão em `scripts/roteiros.mjs`.
 - Cada passo é uma **edição da imagem anterior**, para o personagem não mudar entre os passos.
 - Não gostou de um tutorial? `--force --only=<id>` refaz só ele.
-- São 76 imagens no total. Em qualidade `medium` custa poucos dólares; `OPENAI_IMAGE_QUALITY=low` sai mais barato.
+- São 73 imagens no total. Em qualidade `medium` custa poucos dólares; `OPENAI_IMAGE_QUALITY=low` sai mais barato.
 - A OpenAI pode recusar personagens com direitos autorais (como Pokémon). Nesse caso, o script avisa,
   pula aquele tutorial e continua com os outros.
 - Pokémon é marca da Nintendo/Game Freak/The Pokémon Company: mantenha o app para uso da família, sem publicar abertamente.
