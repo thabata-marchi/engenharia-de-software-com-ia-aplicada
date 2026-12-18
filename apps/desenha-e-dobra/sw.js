@@ -1,5 +1,5 @@
 // Service worker: guarda o app no aparelho para funcionar sem internet.
-const CACHE = 'desenha-e-dobra-v1';
+const CACHE = 'desenha-e-dobra-v2';
 const ASSETS = [
   './',
   './index.html',

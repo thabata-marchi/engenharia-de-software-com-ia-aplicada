@@ -2,8 +2,8 @@
 
 PWA para crianças aprenderem, passo a passo, a desenhar e a fazer origamis fáceis.
 
-- **Monstrinhos**: criaturinhas originais (Bolhudo, Brasinha, Folhinha e Nuvi).
-- **Desenhos fáceis**: gatinho, peixinho, coruja e sorvete.
+- **Pokémon**: Pikachu, Charmander, Bulbasaur, Squirtle, Jigglypuff e Pokébola.
+- **Desenhos fáceis**: gatinho, cachorrinho, coruja e sorvete.
 - **Origami**: carinha de cachorro, carinha de gato, copinho e aviãozinho.
 
 ## Recursos
@@ -31,6 +31,27 @@ Basta publicar o conteúdo desta pasta. Depois, no celular:
 
 - **Android (Chrome)**: botão "📲 Instalar" no topo, ou menu ⋮ → "Instalar app".
 - **iPhone/iPad (Safari)**: Compartilhar → "Adicionar à Tela de Início".
+
+## Imagens geradas com a OpenAI
+
+Os tutoriais de Pokémon, desenhos e origamis são gerados pela API de imagens da OpenAI **uma única vez**,
+com o script `scripts/gerar-imagens.mjs`. As imagens ficam salvas em `images/`, e o script monta o `data.js`.
+A chave **nunca** vai para o site, só é usada pelo script.
+
+```bash
+cd apps/desenha-e-dobra
+node scripts/gerar-imagens.mjs --dry                       # mostra os prompts, sem gastar nada
+OPENAI_API_KEY=sk-... node scripts/gerar-imagens.mjs --only=pikachu   # testa com um tutorial
+OPENAI_API_KEY=sk-... node scripts/gerar-imagens.mjs       # gera o resto (pula o que já existe)
+```
+
+- Os roteiros (texto em português e prompt de cada passo) estão em `scripts/roteiros.mjs`.
+- Cada passo é uma **edição da imagem anterior**, para o personagem não mudar entre os passos.
+- Não gostou de um tutorial? `--force --only=<id>` refaz só ele.
+- São 76 imagens no total. Em qualidade `medium` custa poucos dólares; `OPENAI_IMAGE_QUALITY=low` sai mais barato.
+- A OpenAI pode recusar personagens com direitos autorais (como Pokémon). Nesse caso, o script avisa,
+  pula aquele tutorial e continua com os outros.
+- Pokémon é marca da Nintendo/Game Freak/The Pokémon Company: mantenha o app para uso da família, sem publicar abertamente.
 
 ## Adicionar um tutorial
 

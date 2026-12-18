@@ -31,6 +31,10 @@
   // Monta o SVG de um passo. `step` = índice do passo; steps.length = passo de colorir.
   function artSVG(t, step, { thumb = false } = {}) {
     const cls = `art${thumb ? ' thumb' : ''}`;
+    if (t.type === 'image') {
+      const s = t.steps[Math.min(step, t.steps.length - 1)];
+      return `<img class="${cls}" src="${esc(s.img)}" alt="${esc(t.title)}: ${esc(s.text)}" ${thumb ? 'loading="lazy"' : ''} width="1024" height="1024">`;
+    }
     if (t.type === 'origami') {
       const id = `ah${++markerSeq}`;
       const s = t.steps[Math.min(step, t.steps.length - 1)];
@@ -73,7 +77,7 @@
 
   // ---------------------------------------------------------------- telas
   function cardHTML(t) {
-    const last = t.type === 'draw' ? t.steps.length : t.steps.length - 1;
+    const last = t.type === 'draw' ? t.steps.length : t.steps.length - 1; // em 'image' e 'origami', a última imagem
     return `<a class="card" href="#/t/${t.id}">
       ${done.has(t.id) ? '<span class="done" title="Feito!">⭐</span>' : ''}
       ${artSVG(t, last, { thumb: true })}
@@ -113,7 +117,8 @@
   function renderTutorial(id, stepParam) {
     const t = byId[id];
     if (!t) return renderHome();
-    const total = t.type === 'draw' ? t.steps.length + 1 : t.steps.length; // desenhos têm o passo de colorir
+    const total = t.type === 'draw' ? t.steps.length + 1 : t.steps.length; // desenhos em SVG ganham o passo de colorir
+    const canPractice = t.type === 'draw' || t.kind === 'draw';
     const step = Math.max(0, Math.min(total - 1, Number(stepParam) || 0));
     const isLast = step === total - 1;
     const text = t.type === 'draw' && isLast
@@ -121,7 +126,7 @@
       : t.steps[step].text;
 
     const keepPractice = cur && cur.id === id && cur.practice;
-    cur = { id, step, total, practice: keepPractice && t.type === 'draw' };
+    cur = { id, step, total, practice: keepPractice && canPractice };
 
     app.innerHTML = `
       <div class="tut-head">
@@ -144,12 +149,12 @@
           : `<button class="btn" id="next">Próximo ➡</button>`}
       </div>
       <div class="tools">
-        ${t.type === 'draw' ? `<button class="btn ghost small" id="practice">${cur.practice ? '📄 Ver desenho' : '✍️ Treinar na tela'}</button>` : ''}
+        ${canPractice ? `<button class="btn ghost small" id="practice">${cur.practice ? '📄 Ver desenho' : '✍️ Treinar na tela'}</button>` : ''}
         <button class="btn ghost small" id="restart">🔁 Começar de novo</button>
       </div>`;
 
     const svg = app.querySelector('svg.art');
-    prepareAnimation(svg);
+    if (svg) prepareAnimation(svg);
     if (cur.practice) attachCanvas();
 
     const go = s => { stopSpeaking(); location.hash = `#/t/${id}/${s}`; };
@@ -248,6 +253,14 @@
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
+  // Baixa todas as imagens uma vez para ficarem guardadas no aparelho (o service worker as guarda).
+  window.addEventListener('load', () => {
+    if (!navigator.onLine) return;
+    const urls = TUTORIALS.flatMap(t => t.steps.map(s => s.img).filter(Boolean));
+    const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1500));
+    idle(() => urls.forEach(u => fetch(u).catch(() => {})));
+  });
+
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); deferredPrompt = e; installBtn.hidden = false;

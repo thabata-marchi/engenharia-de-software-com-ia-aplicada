@@ -109,7 +109,9 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 8px 16px
 }
 .stage svg.art { width: 100%; max-width: 460px; height: auto; aspect-ratio: 1; display: block; }
 .stage canvas { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); touch-action: none; border-radius: 20px; }
-.stage.practice svg.art { opacity: .22; }
+.stage img.art { width: 100%; max-width: 520px; height: auto; aspect-ratio: 1; display: block; border-radius: 18px; animation: fade .5s ease both; }
+.stage.practice .art { opacity: .22; }
+.card img.art { width: 100%; max-width: 140px; height: auto; aspect-ratio: 1; border-radius: 14px; }
 
 .step-text {
   display: flex; align-items: center; gap: 12px; margin: 16px 0 10px;
