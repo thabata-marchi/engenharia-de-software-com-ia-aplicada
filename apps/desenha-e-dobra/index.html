@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Desenha & Dobra</title>
+  <meta name="description" content="Aprenda a desenhar e a fazer origamis fáceis, passo a passo.">
+  <meta name="theme-color" content="#FF7A59">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Desenha & Dobra">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Início">
+      <img src="icons/icon.svg" alt="" width="40" height="40">
+      <span>Desenha <b>&</b> Dobra</span>
+    </a>
+    <div class="top-actions">
+      <span class="stars" id="stars" title="Estrelinhas conquistadas">⭐ 0</span>
+      <button class="btn small" id="installBtn" hidden>📲 Instalar</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="foot">
+    Feito com carinho para pequenos artistas. Funciona sem internet depois de aberto uma vez.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
